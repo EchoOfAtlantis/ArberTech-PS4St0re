@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="sq">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>ArberTech PS4Store</title>
+		<style>
+			:root {
+			--bg: #0b0f19;
+			--card: #131a2a;
+			--border: #243047;
+			--text: #f3f4f6;
+			--muted: #9ca3af;
+			--accent: #2563eb;
+			--accent-hover: #1d4ed8;
+			--ok: #10b981;
+			--err: #ef4444;
+			}
+
+			* {
+			box-sizing: border-box;
+			}
+
+			body {
+			margin: 0;
+			font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+			background: var(--bg);
+			color: var(--text);
+			padding: 24px 16px 60px;
+			}
+
+			.wrap {
+			max-width: 820px;
+			margin: 0 auto;
+			}
+
+			.banner {
+			background: linear-gradient(135deg, #172554, #0f172a);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 24px;
+			margin-bottom: 24px;
+			text-align: center;
+			}
+
+			.banner h1 {
+			margin: 0 0 6px;
+			font-size: 24px;
+			}
+
+			.banner p {
+			margin: 0;
+			color: var(--muted);
+			font-size: 14px;
+			}
+
+			.panel {
+			background: var(--card);
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			padding: 20px;
+			margin-bottom: 20px;
+			}
+
+			input[type="text"] {
+			width: 100%;
+			padding: 14px;
+			font-size: 18px;
+			letter-spacing: 2px;
+			text-align: center;
+			background: #0b0f19;
+			color: var(--text);
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			margin-bottom: 12px;
+			}
+
+			button,
+			.btn {
+			display: inline-block;
+			padding: 10px 16px;
+			font-size: 14px;
+			font-weight: 600;
+			border-radius: 8px;
+			border: 1px solid var(--border);
+			background: #1e293b;
+			color: var(--text);
+			cursor: pointer;
+			text-decoration: none;
+			}
+
+			button.primary,
+			.btn.primary {
+			background: var(--accent);
+			border-color: var(--accent);
+			}
+
+			button.primary:hover,
+			.btn.primary:hover {
+			background: var(--accent-hover);
+			}
+
+			button:disabled {
+			opacity: 0.6;
+			cursor: not-allowed;
+			}
+
+			.full {
+			width: 100%;
+			padding: 13px;
+			font-size: 16px;
+			}
+
+			.hidden {
+			display: none;
+			}
+
+			.msg {
+			margin: 10px 0 0;
+			font-size: 14px;
+			color: var(--muted);
+			text-align: center;
+			}
+
+			.msg.err {
+			color: var(--err);
+			}
+
+			.msg.ok {
+			color: var(--ok);
+			}
+
+			.topbar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 12px;
+			margin-bottom: 14px;
+			}
+
+			.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+			gap: 14px;
+			}
+
+			.pkg-card {
+			background: #0f1624;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			padding: 16px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 12px;
+			}
+
+			.pkg-title {
+			font-weight: 700;
+			font-size: 16px;
+			}
+
+			.pkg-meta {
+			font-size: 13px;
+			color: var(--muted);
+			margin-top: 4px;
+			}
+
+			.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			}
+
+			.queue-item {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 10px;
+			padding: 10px 0;
+			border-bottom: 1px solid var(--border);
+			font-size: 14px;
+			}
+
+			.queue-item:last-child {
+			border-bottom: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<div class="banner">
+				<h1>Mirë se vini në ArberTech PS4Store</h1>
+				<p>Vendosni kodin tuaj 15-shifror për të shfaqur paketat PKG.</p>
+			</div>
+
+			<section id="step-code" class="panel">
+				<input
+				  id="codeInput"
+				  type="text"
+				  inputmode="numeric"
+				  maxlength="15"
+				  placeholder="123456789125478"
+				  autocomplete="off"
+      />
+				<button id="checkBtn" class="primary full" type="button">Vazhdo</button>
+				<p id="statusMsg" class="msg"></p>
+			</section>
+
+			<section id="step-downloads" class="hidden">
+				<div class="panel">
+					<div class="topbar">
+						<strong id="resultTitle">Paketat e disponueshme</strong>
+						<button id="backBtn" type="button">Kthehu</button>
+					</div>
+					<div id="pkgGrid" class="grid"></div>
+				</div>
+
+				<div class="panel">
+					<div class="topbar">
+						<strong>
+							Radha e shkarkimit (<span id="queueCount">0</span>)
+						</strong>
+						<button id="clearQueueBtn" type="button">Pastro radhën</button>
+					</div>
+					<div id="queueList" class="msg" style="text-align: left;">Nuk ka asnjë paketë në radhë.</div>
+				</div>
+			</section>
+		</div>
+
+		<script src="./app.js"></script>
+	</body>
+</html>

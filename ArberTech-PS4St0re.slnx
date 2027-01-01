@@ -1,1 +1,7 @@
-<Solution />
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="app.js" />
+    <File Path="codes.json" />
+    <File Path="index.html" />
+  </Folder>
+</Solution>
